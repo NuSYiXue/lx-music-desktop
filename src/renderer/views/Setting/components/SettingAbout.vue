@@ -28,6 +28,18 @@ dd
   .p.small
     strong 本项目没有微信公众号之类的所谓「官方账号」，谨防被骗！
 
+  br
+  .p.small 本版本修改自 lyswhut/lx-music-desktop，在上游基础上扩展了 Open API（多音源搜索、歌单管理、播放控制）。
+  .p.small
+    | 本修改版仓库地址：
+    span.hover.underline(:aria-label="$t('setting__click_open')" @click="openUrl('https://github.com/NuSYiXue/lx-music-desktop#readme')") https://github.com/NuSYiXue/lx-music-desktop
+  .p.small
+    | 上游原版仓库地址：
+    span.hover.underline(:aria-label="$t('setting__click_open')" @click="openUrl('https://github.com/lyswhut/lx-music-desktop#readme')") https://github.com/lyswhut/lx-music-desktop
+  .p.small
+    | MCP 独立仓库地址：
+    span.hover.underline(:aria-label="$t('setting__click_open')" @click="openUrl('https://github.com/NuSYiXue/lx-music-desktop-mcp')") https://github.com/NuSYiXue/lx-music-desktop-mcp
+
   .p.small
     | 你已签署本软件的
     base-btn(min @click="handleShowPact") 许可协议
