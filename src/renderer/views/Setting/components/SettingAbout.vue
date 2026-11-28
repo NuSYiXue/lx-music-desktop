@@ -37,7 +37,7 @@ dd
     | 上游原版仓库地址：
     span.hover.underline(:aria-label="$t('setting__click_open')" @click="openUrl('https://github.com/lyswhut/lx-music-desktop#readme')") https://github.com/lyswhut/lx-music-desktop
   .p.small
-    | MCP 独立仓库地址：
+    | MCP 接入配套仓库地址：
     span.hover.underline(:aria-label="$t('setting__click_open')" @click="openUrl('https://github.com/NuSYiXue/lx-music-desktop-mcp')") https://github.com/NuSYiXue/lx-music-desktop-mcp
 
   .p.small

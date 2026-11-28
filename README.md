@@ -37,9 +37,7 @@
 >
 > 与上游相比，本版额外提供了**扩展的 Open API**：多音源聚合搜索、歌单管理、播放控制与播放队列查询，可通过 HTTP 接口控制播放器，便于接入第三方脚本、自动化工具或 AI 客户端。接口说明见源码 `src/main/modules/openApi`，设置项位于「设置 → Open API」。
 >
-> 只需要 MCP（Model Context Protocol）接入能力、不需要扩展 API 的用户，请前往独立仓库：[NuSYiXue/lx-music-desktop-mcp](https://github.com/NuSYiXue/lx-music-desktop-mcp)。
->
-> 本仓库**只包含 lx-music-desktop 本体**，不含任何 skill 或 MCP server 相关内容。
+> 配套的 [NuSYiXue/lx-music-desktop-mcp](https://github.com/NuSYiXue/lx-music-desktop-mcp) 提供 MCP（Model Context Protocol）接入能力，可基于本版扩展的 Open API 让 AI 客户端直接控制播放器。
 
 ## 说明
 
