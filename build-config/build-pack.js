@@ -1,6 +1,8 @@
 /* eslint-disable no-template-curly-in-string */
 
 const builder = require('electron-builder')
+const fs = require('fs')
+const path = require('node:path')
 const beforePack = require('./build-before-pack')
 const afterPack = require('./build-after-pack')
 
@@ -265,6 +267,37 @@ const createTarget = {
   },
 }
 
+// 打包前必须存在的构建产物。缺任何一个都会产出一个"能启动但功能残缺"的包，
+// 这类问题不会报错、只在运行时才暴露，所以在这里快速失败。
+// 背景：曾经漏跑 build:renderer-scripts，导致 user-api-preload.js 没生成，
+// 打出来的包里自定义音源永远停在"初始化中"（preload 缺失 → lx 对象注入不了）。
+const REQUIRED_DIST_FILES = [
+  'dist/main.js', // 主进程
+  'dist/renderer.js', // 主窗口渲染进程
+  'dist/index.html', // 主窗口页面
+  'dist/user-api-preload.js', // 自定义音源 preload（build:renderer-scripts 产出）
+  'dist/userApi/renderer/user-api.html', // 自定义音源运行时页面
+  'dist/dbService.worker.js', // 数据库 worker
+]
+
+/**
+ * 校验 dist/ 里的构建产物是否齐全
+ */
+const verifyDist = () => {
+  const missing = REQUIRED_DIST_FILES.filter(file => !fs.existsSync(path.join(__dirname, '..', file)))
+  if (!missing.length) return
+
+  throw new Error(
+    '构建产物不完整，缺少以下文件：\n' +
+      missing.map(f => `  - ${f}`).join('\n') +
+      '\n\n直接打包会产出一个功能残缺的包（例如自定义音源永远显示"初始化中"）。\n' +
+      '请先完整构建前端资源，再打包：\n' +
+      '  npm run pack        # 构建全部 bundle 后打包\n' +
+      '或至少执行：\n' +
+      '  node build-config/pack.js\n',
+  )
+}
+
 /**
  *
  * @param {'win' | 'mac' | 'linux' | 'dir'} target 构建目标平台
@@ -273,6 +306,7 @@ const createTarget = {
  * @param {'onTagOrDraft' | 'always' | 'never'} publishType 发布类型
  */
 const build = async(target, arch, packageType, publishType) => {
+  verifyDist()
   if (target == 'dir') {
     await builder.build({
       dir: true,
